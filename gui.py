@@ -9,73 +9,75 @@
 
 import wx
 import wx.xrc
-import wx.adv
 
 import gettext
 _ = gettext.gettext
 
 ###########################################################################
-## Class MF
+## Class MainFrame
 ###########################################################################
 
-class MF ( wx.Frame ):
+class MainFrame ( wx.Frame ):
 
     def __init__( self, parent ):
-        wx.Frame.__init__ ( self, parent, id = wx.ID_ANY, title = _(u"MF"), pos = wx.DefaultPosition, size = wx.Size( 600,400 ), style = wx.DEFAULT_FRAME_STYLE|wx.TAB_TRAVERSAL )
+        wx.Frame.__init__ ( self, parent, id = wx.ID_ANY, title = _(u"Scrabble program"), pos = wx.DefaultPosition, size = wx.Size( 1000,600 ), style = wx.DEFAULT_FRAME_STYLE|wx.TAB_TRAVERSAL )
 
         self.SetSizeHints( wx.DefaultSize, wx.DefaultSize )
-        self.SetForegroundColour( wx.SystemSettings.GetColour( wx.SYS_COLOUR_HIGHLIGHTTEXT ) )
+        self.SetBackgroundColour( wx.SystemSettings.GetColour( wx.SYS_COLOUR_APPWORKSPACE ) )
 
         bSizer1 = wx.BoxSizer( wx.VERTICAL )
 
-        self.m_toggleBtn1 = wx.ToggleButton( self, wx.ID_ANY, _(u"MyButton"), wx.DefaultPosition, wx.DefaultSize, 0 )
-        bSizer1.Add( self.m_toggleBtn1, 0, wx.ALL, 5 )
+        bSizer3 = wx.BoxSizer( wx.HORIZONTAL )
 
-        self.m_searchCtrl1 = wx.SearchCtrl( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
-        self.m_searchCtrl1.ShowSearchButton( True )
-        self.m_searchCtrl1.ShowCancelButton( False )
-        bSizer1.Add( self.m_searchCtrl1, 0, wx.ALL, 5 )
+        self.skriveknap = wx.Button( self, wx.ID_ANY, _(u"Skriv"), wx.DefaultPosition, wx.DefaultSize, 0 )
+        bSizer3.Add( self.skriveknap, 0, wx.ALL, 5 )
 
-        self.m_fontPicker1 = wx.FontPickerCtrl( self, wx.ID_ANY, wx.NullFont, wx.DefaultPosition, wx.DefaultSize, wx.FNTP_DEFAULT_STYLE )
-        self.m_fontPicker1.SetMaxPointSize( 100 )
-        bSizer1.Add( self.m_fontPicker1, 0, wx.ALL, 5 )
+        self.m_textCtrl2 = wx.TextCtrl( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.m_textCtrl2.SetMaxLength( 10 )
+        bSizer3.Add( self.m_textCtrl2, 0, wx.ALL, 5 )
 
-        self.m_datePicker1 = wx.adv.DatePickerCtrl( self, wx.ID_ANY, wx.DefaultDateTime, wx.DefaultPosition, wx.DefaultSize, wx.adv.DP_DEFAULT )
-        bSizer1.Add( self.m_datePicker1, 0, wx.ALL, 5 )
 
-        self.m_scrollBar1 = wx.ScrollBar( self, wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize, wx.SB_HORIZONTAL )
-        bSizer1.Add( self.m_scrollBar1, 0, wx.ALL, 5 )
+        bSizer1.Add( bSizer3, 1, wx.EXPAND, 5 )
+
+        bSizer2 = wx.BoxSizer( wx.VERTICAL )
+
+        self.Afslutknap = wx.Button( self, wx.ID_ANY, _(u"Afslut"), wx.DefaultPosition, wx.DefaultSize, 0 )
+        bSizer2.Add( self.Afslutknap, 0, wx.ALL, 5 )
+
+
+        bSizer1.Add( bSizer2, 1, wx.EXPAND, 5 )
 
 
         self.SetSizer( bSizer1 )
         self.Layout()
+        self.m_menubar1 = wx.MenuBar( 0 )
+        self.m_files = wx.Menu()
+        self.m_dropdown1 = wx.MenuItem( self.m_files, wx.ID_ANY, _(u"New"), wx.EmptyString, wx.ITEM_NORMAL )
+        self.m_files.Append( self.m_dropdown1 )
+
+        self.m_dropdown2 = wx.MenuItem( self.m_files, wx.ID_ANY, _(u"MyMenuItem"), wx.EmptyString, wx.ITEM_NORMAL )
+        self.m_files.Append( self.m_dropdown2 )
+
+        self.m_menubar1.Append( self.m_files, _(u"Files") )
+
+        self.SetMenuBar( self.m_menubar1 )
+
 
         self.Centre( wx.BOTH )
+
+        # Connect Events
+        self.skriveknap.Bind( wx.EVT_BUTTON, self.skriv )
+        self.Afslutknap.Bind( wx.EVT_BUTTON, self.afslut )
 
     def __del__( self ):
         pass
 
 
-###########################################################################
-## Class VAS
-###########################################################################
+    # Virtual event handlers, override them in your derived class
+    def skriv( self, event ):
+        event.Skip()
 
-class VAS ( wx.Dialog ):
-
-    def __init__( self, parent ):
-        wx.Dialog.__init__ ( self, parent, id = wx.ID_ANY, title = _(u"vælgafspille"), pos = wx.DefaultPosition, size = wx.Size( 229,168 ), style = wx.DEFAULT_DIALOG_STYLE )
-
-        self.SetSizeHints( wx.DefaultSize, wx.DefaultSize )
-
-        bSizer3 = wx.BoxSizer( wx.VERTICAL )
-
-
-        self.SetSizer( bSizer3 )
-        self.Layout()
-
-        self.Centre( wx.BOTH )
-
-    def __del__( self ):
-        pass
+    def afslut( self, event ):
+        event.Skip()
 
 
