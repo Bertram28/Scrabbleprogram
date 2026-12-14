@@ -1,15 +1,16 @@
-import wx
-import gui
+Class ScrabbleFrame(gui.MainFrame)
+    def check_ordet(self, event)
+            resultat = "Ordet findes ikke!"
+        self.resultat_staticText.SetLabel(resultat)
+        return super().check_ordet(event)
 
-class ScrabbleFrame(gui.MainFrame):
-	def __init__(self,parent):
-		gui.MainFrame.__init__(self,parent)
-
-	def close_func( self, event ):
-		self.Close()
-
-	def afslut(self, event ):
-		self.Close()
+    def skift_spiller(self, event):
+        dlg = gui.SpillerDialog(self)
+        resultat = dlg.ShowModal()
+        if resultat == wx.ID_OK:
+             spiller = dlg.spiller_choice.GetSelection()
+             self.spiller_staticText.SetLabel(str(spiller))")
+        return super().skift_spiller(event)
 
 app = wx.App(False)
 frame = ScrabbleFrame(None)
