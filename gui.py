@@ -29,15 +29,44 @@ class MainFrame ( wx.Frame ):
 
         bSizer3 = wx.BoxSizer( wx.HORIZONTAL )
 
-        self.skriveknap = wx.Button( self, wx.ID_ANY, _(u"Skriv"), wx.DefaultPosition, wx.DefaultSize, 0 )
-        bSizer3.Add( self.skriveknap, 0, wx.ALL, 5 )
+        self.btn_check = wx.Button( self, wx.ID_ANY, _(u"Tjek Ord"), wx.DefaultPosition, wx.DefaultSize, 0 )
+        bSizer3.Add( self.btn_check, 0, wx.ALL, 5 )
 
-        self.m_textCtrl2 = wx.TextCtrl( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
-        self.m_textCtrl2.SetMaxLength( 10 )
-        bSizer3.Add( self.m_textCtrl2, 0, wx.ALL, 5 )
+        self.txt_word = wx.TextCtrl( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
+        bSizer3.Add( self.txt_word, 0, wx.ALL, 5 )
+
+        self.lbl_result = wx.StaticText( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.lbl_result.Wrap( -1 )
+
+        bSizer3.Add( self.lbl_result, 0, wx.ALL, 5 )
 
 
         bSizer1.Add( bSizer3, 1, wx.EXPAND, 5 )
+
+        bSizer4 = wx.BoxSizer( wx.HORIZONTAL )
+
+        self.spiller1 = wx.StaticText( self, wx.ID_ANY, _(u"Spiller 1 point"), wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.spiller1.Wrap( -1 )
+
+        bSizer4.Add( self.spiller1, 0, wx.ALL, 5 )
+
+        self.spiller1point = wx.StaticText( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.spiller1point.Wrap( -1 )
+
+        bSizer4.Add( self.spiller1point, 0, wx.ALL, 5 )
+
+        self.m_staticText3 = wx.StaticText( self, wx.ID_ANY, _(u"Spiller 2 point"), wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.m_staticText3.Wrap( -1 )
+
+        bSizer4.Add( self.m_staticText3, 0, wx.ALL, 5 )
+
+        self.spiller2point = wx.StaticText( self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.spiller2point.Wrap( -1 )
+
+        bSizer4.Add( self.spiller2point, 0, wx.ALL, 5 )
+
+
+        bSizer1.Add( bSizer4, 2, wx.EXPAND, 5 )
 
         bSizer2 = wx.BoxSizer( wx.VERTICAL )
 
@@ -45,7 +74,7 @@ class MainFrame ( wx.Frame ):
         bSizer2.Add( self.Afslutknap, 0, wx.ALL, 5 )
 
 
-        bSizer1.Add( bSizer2, 1, wx.EXPAND, 5 )
+        bSizer1.Add( bSizer2, 0, wx.EXPAND, 5 )
 
 
         self.SetSizer( bSizer1 )
@@ -66,7 +95,7 @@ class MainFrame ( wx.Frame ):
         self.Centre( wx.BOTH )
 
         # Connect Events
-        self.skriveknap.Bind( wx.EVT_BUTTON, self.skriv )
+        self.btn_check.Bind( wx.EVT_BUTTON, self.on_check )
         self.Afslutknap.Bind( wx.EVT_BUTTON, self.afslut )
 
     def __del__( self ):
@@ -74,7 +103,7 @@ class MainFrame ( wx.Frame ):
 
 
     # Virtual event handlers, override them in your derived class
-    def skriv( self, event ):
+    def on_check( self, event ):
         event.Skip()
 
     def afslut( self, event ):
